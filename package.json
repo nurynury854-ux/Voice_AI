@@ -1,0 +1,23 @@
+{
+  "name": "voice-ai-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Voice-only AI assistant \u2014 pipeline prototype (Azure STT -> Claude -> Azure TTS)",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env cli.js",
+    "selftest": "node --env-file=.env cli.js selftest",
+    "serve": "node --env-file=.env server.js",
+    "serve:https": "node --env-file=.env server.js --https",
+    "cert": "sh scripts/make-cert.sh",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.116.0",
+    "@google/genai": "^2.16.0",
+    "express": "^5.2.1"
+  }
+}

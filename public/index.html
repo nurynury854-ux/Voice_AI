@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>·</title>
+
+<link id="manifest-link" rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#F5F3EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta id="apple-title" name="apple-mobile-web-app-title" content="·">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<main id="app" data-state="idle" data-screen="loading">
+
+  <!-- ── 1. PIN gate ────────────────────────────────────────────────────── -->
+  <!-- Digits need no translation, so this screen carries no words at all. -->
+  <section class="screen screen-lock">
+    <div class="pin-dots" id="pin-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="keypad" id="keypad">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <span></span>
+      <button data-key="0">0</button>
+      <button data-key="del" aria-label="Delete">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M17 10h21a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H17L4 24z" fill="none" stroke-width="3.5"/>
+          <line x1="24" y1="18" x2="34" y2="30" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="34" y1="18" x2="24" y2="30" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── 2. Language picker (first run only) ────────────────────────────── -->
+  <!-- Each option is written only in its own script. No English anywhere. -->
+  <section class="screen screen-pick">
+    <button class="lang" data-lang="kk" lang="kk">Қазақша</button>
+    <button class="lang" data-lang="mn" lang="mn">Монгол</button>
+  </section>
+
+  <!-- ── 3. The assistant ───────────────────────────────────────────────── -->
+  <section class="screen screen-main">
+
+    <button id="talk" class="talk" aria-label="Speak">
+      <span class="ring ring-a"></span>
+      <span class="ring ring-b"></span>
+
+      <svg class="glyph glyph-mic" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="18" y="6" width="12" height="24" rx="6"/>
+        <path d="M12 22a12 12 0 0 0 24 0" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="24" y1="34" x2="24" y2="42" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="glyph glyph-think" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="think-track" cx="24" cy="24" r="15" fill="none" stroke-width="4"/>
+        <path class="think-arc" d="M24 9a15 15 0 0 1 15 15" fill="none" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="glyph glyph-speak" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 19h7l9-7v24l-9-7h-7z"/>
+        <path class="wave wave-1" d="M31 18a9 9 0 0 1 0 12" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="wave wave-2" d="M36 13a16 16 0 0 1 0 22" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="glyph glyph-error" viewBox="0 0 48 48" aria-hidden="true">
+        <line x1="24" y1="12" x2="24" y2="28" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="37" r="3"/>
+      </svg>
+    </button>
+
+    <!-- The answer, readable in their own script. Spoken output stays primary. -->
+    <p id="answer" class="answer" hidden></p>
+
+    <div class="actions">
+      <button id="replay" class="replay" aria-label="Play again" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M10 19h7l9-7v24l-9-7h-7z"/>
+          <path d="M31 18a9 9 0 0 1 0 12" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M36 13a16 16 0 0 1 0 22" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Only ever appears when a real, searched link exists. -->
+      <a id="open-link" class="open-link" target="_blank" rel="noopener noreferrer" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M26 8h14v14" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 8 22 26" fill="none" stroke-width="4" stroke-linecap="round"/>
+          <path d="M36 28v10a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4h10" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="open-label"></span>
+      </a>
+    </div>
+
+  </section>
+
+</main>
+
+<audio id="player" playsinline></audio>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
